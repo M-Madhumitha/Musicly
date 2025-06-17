@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Musicly</title>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+      color: white;
+      overflow-x: hidden;
+    }
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, rgba(10, 10, 10, 0.8), rgba(255, 64, 129, 0.1)),
+                  url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="grad" cx="50%" cy="50%" r="50%"><stop offset="0%" style="stop-color:%23ff4081;stop-opacity:0.3"/><stop offset="100%" style="stop-color:%23000;stop-opacity:1"/></radialGradient></defs><rect width="100%" height="100%" fill="url(%23grad)"/></svg>');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.4) 100%);
+        pointer-events: none;
+      }
+       .header {
+      padding: 30px 50px;
+      position: relative;
+      z-index: 10;
+    } 
+    .logo {
+      font-size: 42px;
+      font-weight: 700;
+      color: #ff4081;
+      text-shadow: 0 0 20px rgba(255, 64, 129, 0.5);
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 20px rgba(255, 64, 129, 0.5); }
+      to { text-shadow: 0 0 30px rgba(255, 64, 129, 0.8), 0 0 40px rgba(255, 64, 129, 0.3); }
+    }
+    .subtitle {
+      font-size: 1.25rem;
+      line-height: 2;
+      width:700px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 50px;
+      font-weight: 300;
+      letter-spacing: 2px;
+    }
+    .main-title {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 30px;
+      width: 800px;
+      background: linear-gradient(135deg, #ffffff 0%, #ff4081 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      letter-spacing: 4px;
+    }
+    .highlight{
+      background: #ff4081;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+        .cta-buttons {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+    }
+    
+    .btn {
+      padding: 18px 35px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #ff4081 0%, #ff6b9d 100%);
+      color: white;
+      box-shadow: 0 10px 30px rgba(255, 64, 129, 0.3);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px rgba(255, 64, 129, 0.4);
+    }
+    
+    .btn-secondary {
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      backdrop-filter: blur(10px);
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: #ff4081;
+      transform: translateY(-3px);
+    }
+    .hro12{
+      display: flex;
+      gap: 0;
+    }
+    .hero-content {
+     margin-left: 50px;
+     margin-top: 70px;
+    }
+    .hero1{
+      margin-left: 20px;
+    }
+    .highlight {
+      color: black;
+    }
+    .img1 {
+  transform: translate(20px, 20px);
+  transition: transform 0.5s ease;
+}
+
+  .search-section {
+      min-height: 100vh;
+      padding: 50px 50px;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 50%, #0a0a0a 100%);
+      position: relative;
+    }
+     .search-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 80%, rgba(255, 64, 129, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(255, 64, 129, 0.05) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #ffffff 0%, #ff4081 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    
+    .search-input {
+      width: 400px;
+      height: 60px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      border-radius: 30px;
+      padding: 0 30px;
+      font-size: 16px;
+      color: white;
+      margin-right: 20px;
+      outline: none;
+      transition: all 0.3s ease;
+      backdrop-filter: blur(10px);
+    }
+    .con{
+      display: flex;
+      align-items: center;
+      gap: 400px;
+    }
+    
+    .search-input::placeholder {
+      color: rgba(255, 255, 255, 0.5);
+    }
+    
+    .search-input:focus {
+      border-color: #ff4081;
+      box-shadow: 0 0 0 1px #ff4081, 0 0 30px rgba(255, 64, 129, 0.2);
+    }
+    
+    .search-btn {
+      height: 60px;
+      padding: 0 35px;
+      background: linear-gradient(135deg, #ff4081 0%, #ff6b9d 100%);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 10px 30px rgba(255, 64, 129, 0.3);
+    }
+    
+    .search-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 15px 40px rgba(255, 64, 129, 0.4);
+    }
+     ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background:white;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #ff4081;
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ff6b9d;
+  }
+  .results-container {
+  margin-top: 60px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.track-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 10px 25px rgba(255, 64, 129, 0.1);
+}
+
+.track-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px rgba(255, 64, 129, 0.25);
+}
+
+.track-info {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.track-artwork {
+  width: 80px;
+  height: 80px;
+  border-radius: 12px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(255, 64, 129, 0.2);
+}
+
+.track-details h3 {
+  font-size: 1.1rem;
+  margin: 0;
+  color: #fff;
+}
+
+.track-details p {
+  margin: 4px 0;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.audio-player {
+  width: 100%;
+  margin-top: 10px;
+  outline: none;
+  border-radius: 8px;
+  background: none;
+}
+
+  </style>
+</head>
+<body>
+  <div class="hero">
+    <div class="hro12"  data-aos-duration="2000">
+    <div class="hero1">
+    <div class="header">
+      <h1 class="logo">Musicly</h1>
+    </div>
+
+    <div class="hero-content" data-aos="fade-right" data-aos-duration="2000">
+      <div class="content-wrapper">
+        <h1 class="main-title">
+          LIVE YOUR DAY WITH <span class="highlight">MUSIC!</span>
+          LET EVERY BEAT MOVE YOU.
+        </h1>
+        <p class="subtitle">
+          Make your day more lively with a variety of premium music that refreshes your mind — whether you're working, relaxing, or on the go, there's always a perfect track waiting for you.
+        </p>
+        <div class="cta-buttons">
+          <button class="btn btn-primary" onclick="scrollToSearch()">Discover Music</button>
+          <button class="btn btn-secondary">Try Preview</button>
+        </div>
+      </div>
+      </div>
+      </div>
+      
+      <div class="img1" data-aos="fade-right" data-aos-duration="2000">
+        <img src="Remove background project (1).png" alt="" width="710px">
+      </div>
+      </div>
+    </div>
+
+    <div class="search-section" id="search-section">
+    <div class="search-container">
+      <div class="con">
+      <div class="search-header">
+        <h2 class="section-title">Discover <span class="highlight">Music</span></h2>
+      </div>
+      
+      <div class="search-form">
+        <input 
+          type="text" 
+          id="searchInput" 
+          class="search-input"
+          placeholder="Search for artists, songs, or albums..." 
+          onkeypress="handleEnterKey(event)"
+        />
+        <button onclick="searchMusic()" class="search-btn">Search</button>
+      </div></div>
+
+      <div id="results" class="results-container"></div>
+    </div>
+  </div>
+
+<script>
+    function scrollToSearch() {
+      document.getElementById('search-section').scrollIntoView({ 
+        behavior: 'smooth' 
+      });
+    }
+    
+    function handleEnterKey(event) {
+      if (event.key === 'Enter') {
+        searchMusic();
+      }
+    }
+
+    async function searchMusic() {
+      const query = document.getElementById("searchInput").value.trim();
+      if (!query) return;
+
+      const resultsDiv = document.getElementById("results");
+      resultsDiv.innerHTML = '<div class="loading">🎵 Searching for music...</div>';
+
+      const apiURL = `https://itunes.apple.com/search?term=${encodeURIComponent(query)}&media=music&limit=12`;
+
+      try {
+        const response = await fetch(apiURL);
+        const data = await response.json();
+
+        resultsDiv.innerHTML = "";
+
+        if (data.results.length === 0) {
+          resultsDiv.innerHTML = '<div class="no-results">🎭 No results found. Try a different search term!</div>';
+          return;
+        }
+
+        data.results.forEach(track => {
+          if (track.previewUrl) {
+            const trackCard = document.createElement('div');
+            trackCard.className = 'track-card';
+            
+            trackCard.innerHTML = `
+              <div class="track-info">
+                <img src="${track.artworkUrl100 || track.artworkUrl60}" alt="${track.trackName}" class="track-artwork" />
+                <div class="track-details">
+                  <h3>${track.trackName}</h3>
+                  <p><strong>Artist:</strong> ${track.artistName}</p>
+                  <p><strong>Album:</strong> ${track.collectionName || 'Unknown'}</p>
+                </div>
+              </div>
+              <audio controls class="audio-player" preload="none">
+                <source src="${track.previewUrl}" type="audio/mpeg">
+                Your browser does not support the audio element.
+              </audio>
+            `;
+            
+            resultsDiv.appendChild(trackCard);
+          }
+        });
+
+      } catch (error) {
+        console.error("Error fetching data:", error);
+        resultsDiv.innerHTML = '<div class="no-results">❌ Error fetching data. Please try again.</div>';
+      }
+    }
+
+    // Add some interactive animations
+    document.addEventListener('DOMContentLoaded', function() {
+      const cards = document.querySelectorAll('.track-card');
+      cards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.1}s`;
+      });
+    });
+  </script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+  AOS.init();
+</script>
+
+
+</body>
+</html>
